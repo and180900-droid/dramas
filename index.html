@@ -193,6 +193,34 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
 .copy{width:100%;height:48px;border:0;border-radius:10px;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:15.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .copy:hover{background:#C7FF4D}
 .copy.done{background:#E9FFC2}
+.varpanel-head .varpanel-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px 12px;flex-wrap:wrap;min-width:0}
+.varstatus{font-size:12.5px;font-weight:800;color:var(--lime);background:rgba(198,255,0,.12);border:1px solid rgba(198,255,0,.45);border-radius:999px;padding:3px 11px;line-height:1.5;white-space:nowrap;opacity:0;transform:translateY(2px);transition:opacity .2s,transform .2s}
+.varstatus.show{opacity:1;transform:none}
+.varfield{display:flex;gap:6px;align-items:stretch;min-width:0}
+.varfield input{flex:1;min-width:0}
+.apply{flex:none;height:46px;padding:0 13px;border-radius:10px;border:1px solid rgba(182,255,26,.55);background:rgba(182,255,26,.12);color:var(--lime);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.apply:hover,.apply:focus-visible{background:var(--lime);color:var(--lime-ink)}
+.varhint{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;padding:11px 14px;border-radius:12px;background:rgba(198,255,0,.07);border:1px solid rgba(198,255,0,.28);font-size:13.5px;line-height:1.55;color:var(--body)}
+.varhint-t{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
+.varhint.pulse{animation:hintpulse 1.2s ease-out}
+.varhint-note{background:rgba(255,255,255,.03);border-color:var(--line-2);color:var(--muted);font-size:13px}
+.varhint-note[hidden]{display:none}
+.varhint-go{flex:none;border:1px solid rgba(182,255,26,.6);background:var(--lime);color:var(--lime-ink);font:inherit;font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.varhint-go:hover{background:#C7FF4D}
+@keyframes hintpulse{0%{box-shadow:0 0 0 0 rgba(198,255,0,.55);background:rgba(198,255,0,.22)}100%{box-shadow:0 0 0 12px rgba(198,255,0,0);background:rgba(198,255,0,.07)}}
+.tab .tvar{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10.5px;font-weight:700;color:#d6ff5a;background:rgba(198,255,0,.13);border:1px solid rgba(198,255,0,.42);border-radius:999px;padding:0 6px;line-height:1.65;margin-left:5px}
+.tab[aria-selected="true"] .tvar{background:rgba(198,255,0,.24)}
+.vuse{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:6px 0 9px}
+.vuse-l{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-right:1px}
+.vchip{font-size:11px;font-weight:700;line-height:1.5;padding:1px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.vchip[data-v="scene"]{border-color:rgba(198,255,0,.55);background:rgba(198,255,0,.14);color:#d6ff5a}
+.vchip.none{border-style:dashed}
+.vnote{font-size:11.5px;color:var(--muted);line-height:1.45}
+.vtag{background:rgba(198,255,0,.17);color:#d9ff66;border-radius:4px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.vtag.vflash{animation:vflash .5s ease-out}
+@keyframes vflash{0%{background:rgba(198,255,0,.55);color:#0b1400}100%{background:rgba(198,255,0,.17);color:#d9ff66}}
+.pcard.hit{border-color:rgba(198,255,26,.75);box-shadow:0 0 0 2px rgba(198,255,26,.22),0 10px 30px rgba(198,255,26,.08);animation:cardhits .9s ease-out}
+@keyframes cardhits{0%{background:rgba(198,255,0,.10)}100%{background:var(--surface)}}
 
 /* ---------- platforms ---------- */
 .plat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -213,6 +241,43 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
 .plat li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--lime);opacity:.85}
 .plat .go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;height:46px;border-radius:10px;border:1px solid var(--line-2);color:var(--text);text-decoration:none;font-weight:700;font-size:14.5px}
 .plat .go:hover{border-color:var(--lime);color:var(--lime)}
+
+
+/* ---------- youtube benchmark 15 ---------- */
+.bm-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.bm-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.bm-chip b{color:var(--accent)}
+.bm-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.bm-fbtn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.bm-fbtn:hover{border-color:var(--accent);color:var(--fg)}
+.bm-fbtn.on{background:var(--accent);border-color:var(--accent);color:#0b0f05}
+.bm-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.bm-table{width:100%;border-collapse:collapse;font-size:13.5px;text-align:left}
+.bm-table thead th{background:#12170e;color:var(--muted);font-weight:700;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bm-table tbody td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+.bm-table tbody tr:last-child td{border-bottom:0}
+.bm-table tbody tr:hover{background:rgba(198,255,0,.04)}
+.bm-num{color:var(--muted);font-variant-numeric:tabular-nums;width:36px}
+.bm-name{font-weight:700;color:var(--fg);white-space:nowrap}
+.bm-sub{font-variant-numeric:tabular-nums;white-space:nowrap;color:#e6edf3}
+.bm-views{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bm-genre{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(198,255,0,.11);color:#d9ff66;border:1px solid rgba(198,255,0,.22);white-space:nowrap}
+.bm-work{color:var(--muted);font-size:13px;min-width:210px}
+.bm-link{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:8px;background:var(--accent);color:#0b0f05;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.bm-link:hover{filter:brightness(1.06)}
+.bm-cards{display:none;gap:12px}
+.bm-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bm-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bm-card-title{font-size:15px;font-weight:700;color:var(--fg)}
+.bm-card-stats{display:flex;gap:12px;font-size:13px;color:var(--muted)}
+.bm-card-stats b{color:var(--accent)}
+.bm-card-work{font-size:12.5px;color:var(--muted);line-height:1.5}
+.bm-card .bm-link{align-self:flex-start;margin-top:2px}
+.bm-hidden{display:none !important}
+@media(max-width:760px){
+  .bm-table-wrap{display:none}
+  .bm-cards{display:flex;flex-direction:column}
+}
 
 /* ---------- footer ---------- */
 .ft{border-top:1px solid var(--line);padding:36px 0 52px;color:var(--muted);font-size:13.5px;line-height:1.7}
@@ -298,6 +363,8 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
   .basis-item .v{font-size:15.5px}
   .vars{grid-template-columns:1fr 1fr}
   .var.var-scene,.var.var-ratio{grid-column:1/-1}
+  .varpanel-head{flex-wrap:wrap}
+  .varpanel-head .varpanel-tools{justify-content:flex-start}
   .tool-intro .site-link{margin-left:0}
   .gstep h3{font-size:18.5px}
   .gstep-head p{font-size:15px}
@@ -315,6 +382,11 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
   .lb{padding:12px}
   .lb-close{top:10px;right:10px;width:40px;height:40px}
   .pcard{padding:16px}
+  .vars{grid-template-columns:1fr}
+  .var.var-scene,.var.var-ratio{grid-column:auto}
+  .varhint-t{flex-basis:100%}
+  .varhint-go{width:100%}
+  .varstatus{white-space:normal}
   .gstep{padding-bottom:36px;margin-bottom:36px}
   .plat-top{align-items:flex-start}
   .cam-grid{grid-template-columns:1fr}
@@ -483,12 +555,21 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
     <div class="varpanel">
       <div class="varpanel-head">
         <h3>변수 설정</h3>
-        <button class="reset" type="button" id="varReset">기본값으로 되돌리기</button>
+        <div class="varpanel-tools">
+          <span class="varstatus" id="varStatus" role="status" aria-live="polite" data-var=""></span>
+          <button class="reset" type="button" id="varReset">기본값으로 되돌리기</button>
+        </div>
       </div>
       <div class="vars">
-        <div class="var"><label for="v-hero">주인공</label><input id="v-hero" data-var="hero" type="text" value="소희" placeholder="예: 소희" autocomplete="off"></div>
-        <div class="var"><label for="v-place">배경</label><input id="v-place" data-var="place" type="text" value="조선시대 궁궐" placeholder="예: 조선시대 궁궐" autocomplete="off"></div>
-        <div class="var var-scene"><label for="v-scene">장면</label><input id="v-scene" data-var="scene" type="text" value="궁궐 마당에서 놀란 표정으로 뒤돌아보는" placeholder="예: 궁궐 마당에서 놀란 표정으로 뒤돌아보는" autocomplete="off"></div>
+        <div class="var var-hero"><label for="v-hero">주인공</label>
+          <div class="varfield"><input id="v-hero" data-var="hero" type="text" value="소희" placeholder="예: 소희" autocomplete="off" enterkeyhint="done"><button class="apply" type="button" data-apply="hero" aria-label="주인공 적용">적용</button></div>
+        </div>
+        <div class="var var-place"><label for="v-place">배경</label>
+          <div class="varfield"><input id="v-place" data-var="place" type="text" value="조선시대 궁궐" placeholder="예: 조선시대 궁궐" autocomplete="off" enterkeyhint="done"><button class="apply" type="button" data-apply="place" aria-label="배경 적용">적용</button></div>
+        </div>
+        <div class="var var-scene"><label for="v-scene">장면</label>
+          <div class="varfield"><input id="v-scene" data-var="scene" type="text" value="궁궐 마당에서 놀란 표정으로 뒤돌아보는" placeholder="예: 궁궐 마당에서 놀란 표정으로 뒤돌아보는" autocomplete="off" enterkeyhint="done"><button class="apply" type="button" data-apply="scene" aria-label="장면 적용">적용</button></div>
+        </div>
         <div class="var var-ratio"><label id="ratioLabel">비율</label>
           <div class="seg" role="group" aria-labelledby="ratioLabel">
             <button type="button" data-ratio="16:9" aria-pressed="true">16:9 가로</button>
@@ -496,8 +577,9 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
           </div>
         </div>
       </div>
+      <div class="varhint" id="sceneHint" role="status" aria-live="polite"><span class="varhint-t" id="sceneHintText">입력하신 장면은 &#x27;장면 이미지&#x27; 3 · &#x27;영상 모션&#x27; 4 · &#x27;표정/포즈&#x27; 1 · &#x27;캐릭터시트&#x27; 1 · &#x27;음성/효과음&#x27; 1 프롬프트에 바로 적용됐어요.</span><button class="varhint-go" type="button" id="sceneHintGo" data-goto="ptab-scene">장면 이미지 보기 →</button></div><div class="varhint varhint-note" id="varNote" hidden></div>
     </div>
-    <div class="tabs" role="tablist" aria-label="프롬프트 분류" data-group="prompts"><button class="tab" type="button" role="tab" id="tab-ptab-char" aria-controls="ptab-char" aria-selected="true" data-tab="ptab-char">캐릭터시트<span class="count">4</span></button><button class="tab" type="button" role="tab" id="tab-ptab-expr" aria-controls="ptab-expr" aria-selected="false" data-tab="ptab-expr">표정/포즈<span class="count">4</span></button><button class="tab" type="button" role="tab" id="tab-ptab-scene" aria-controls="ptab-scene" aria-selected="false" data-tab="ptab-scene">장면 이미지<span class="count">4</span></button><button class="tab" type="button" role="tab" id="tab-ptab-video" aria-controls="ptab-video" aria-selected="false" data-tab="ptab-video">영상 모션<span class="count">4</span></button><button class="tab" type="button" role="tab" id="tab-ptab-audio" aria-controls="ptab-audio" aria-selected="false" data-tab="ptab-audio">음성/효과음<span class="count">6</span></button></div><div class="tab-panel active" data-group="prompts" id="ptab-char" role="tabpanel" aria-labelledby="tab-ptab-char"><div class="pgrid"><article class="pcard"><h3>마스터 캐릭터 시트 · 턴어라운드 4면</h3><p class="use">사용 위치: 일레븐랩스 Image(Seedream 5.5) · 16:9 · 2K · 1장. 정면·3/4·측면·후면을 한 장에.</p><pre class="ptext" data-key="char1"></pre><button class="copy" type="button" data-copy="char1" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>기본 캐릭터 시트 · 앞·측·뒤 + 표정 4컷</h3><p class="use">사용 위치: 캐릭터 시트 1장 고정 (Seedream 5.5). [ ] 안만 내 캐릭터로 바꿉니다.</p><pre class="ptext" data-key="char2"></pre><button class="copy" type="button" data-copy="char2" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>실사 피부 질감 키워드</h3><p class="use">사용 위치: 시트·장면 프롬프트 맨 끝에 붙이는 실사 피부 한 줄.</p><pre class="ptext" data-key="char3"></pre><button class="copy" type="button" data-copy="char3" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>@Image 1 얼굴·의상 고정 문장</h3><p class="use">사용 위치: 장면 프롬프트 끝에 붙이는 한 줄. @Image 1 = 캐릭터 시트.</p><pre class="ptext" data-key="char4"></pre><button class="copy" type="button" data-copy="char4" data-label="프롬프트 복사">프롬프트 복사</button></article></div></div><div class="tab-panel" data-group="prompts" id="ptab-expr" role="tabpanel" aria-labelledby="tab-ptab-expr"><div class="pgrid"><article class="pcard"><h3>감정 표정 시트 4컷</h3><p class="use">사용 위치: 표정 시트 1장 (Seedream 5.5 · 16:9 · 2K). 클로즈업 컷의 표정 기준.</p><pre class="ptext" data-key="expr1"></pre><button class="copy" type="button" data-copy="expr1" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>놀란 표정 클로즈업 컷 · 6요소</h3><p class="use">사용 위치: 놀람·반전 장면의 클로즈업 컷.</p><pre class="ptext" data-key="expr2"></pre><button class="copy" type="button" data-copy="expr2" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>표정만 바꾸기 · 한 가지 수정</h3><p class="use">사용 위치: 표정이 어긋난 컷 하나만 고칠 때.</p><pre class="ptext" data-key="expr3"></pre><button class="copy" type="button" data-copy="expr3" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>웃는 표정 클로즈업 · 로코 반응 컷</h3><p class="use">사용 위치: 티키타카 대화의 반응 컷.</p><pre class="ptext" data-key="expr4"></pre><button class="copy" type="button" data-copy="expr4" data-label="프롬프트 복사">프롬프트 복사</button></article></div></div><div class="tab-panel" data-group="prompts" id="ptab-scene" role="tabpanel" aria-labelledby="tab-ptab-scene"><div class="pgrid"><article class="pcard"><h3>장면 프롬프트 6요소 빈칸 템플릿</h3><p class="use">사용 위치: 모든 장면 컷의 기본 틀 (Seedream 5.5 · 2K). 누가·어디서·무엇을·표정·조명·카메라.</p><pre class="ptext" data-key="scene1"></pre><button class="copy" type="button" data-copy="scene1" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>완성형 장면 컷 · 국문</h3><p class="use">사용 위치: 첫 컷·와이드 장면. 16:9 유튜브 롱폼 기준.</p><pre class="ptext" data-key="scene2"></pre><button class="copy" type="button" data-copy="scene2" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>구조화 영문 장면 프롬프트</h3><p class="use">사용 위치: 장면 컷을 영문으로 구조화해 뽑을 때.</p><pre class="ptext" data-key="scene3"></pre><button class="copy" type="button" data-copy="scene3" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>실패한 컷만 고치는 수정 프롬프트</h3><p class="use">사용 위치: 얼굴·소품이 어긋난 컷 하나만 다시 뽑을 때.</p><pre class="ptext" data-key="scene4"></pre><button class="copy" type="button" data-copy="scene4" data-label="프롬프트 복사">프롬프트 복사</button></article></div></div><div class="tab-panel" data-group="prompts" id="ptab-video" role="tabpanel" aria-labelledby="tab-ptab-video"><div class="pgrid"><article class="pcard"><h3>Seedance 2.5 영상 프롬프트</h3><p class="use">사용 위치: 일레븐랩스·매직라이트·Renoise의 Seedance 2.5 프롬프트 칸.</p><pre class="ptext" data-key="vid1"></pre><button class="copy" type="button" data-copy="vid1" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>10초 장면 클립 · 시작 프레임 @Image 1</h3><p class="use">사용 위치: 완성된 장면 컷을 시작 프레임(@Image 1)으로 걸고 움직일 때.</p><pre class="ptext" data-key="vid2"></pre><button class="copy" type="button" data-copy="vid2" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>30초 한 번에 이어지는 장면</h3><p class="use">사용 위치: 30초를 한 번에 이어 뽑을 때. 480p로 먼저 확인.</p><pre class="ptext" data-key="vid3"></pre><button class="copy" type="button" data-copy="vid3" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>카메라 무브 · 앵글 바꿔 이어 찍기</h3><p class="use">사용 위치: 같은 공간에서 앵글만 바꿔 이어 찍을 때.</p><pre class="ptext" data-key="vid4"></pre><button class="copy" type="button" data-copy="vid4" data-label="프롬프트 복사">프롬프트 복사</button></article></div></div><div class="tab-panel" data-group="prompts" id="ptab-audio" role="tabpanel" aria-labelledby="tab-ptab-audio"><div class="pgrid"><article class="pcard"><h3>대사·나레이션 분리 · Eleven v4 / v3</h3><p class="use">사용 위치: ChatGPT에 붙여 대본을 TTS용 대사로 나눌 때.</p><pre class="ptext" data-key="audio1"></pre><button class="copy" type="button" data-copy="audio1" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>감정 태그 대사 한 줄 · Eleven v4 / v3</h3><p class="use">사용 위치: 일레븐랩스 Text to Speech 대사 입력칸.</p><pre class="ptext" data-key="audio2"></pre><button class="copy" type="button" data-copy="audio2" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>효과음 · 문 열리는 소리 · SFX v3</h3><p class="use">사용 위치: Sound Effects(SFX v3) · 길이 4초 · Prompt influence 30%.</p><pre class="ptext" data-key="audio3"></pre><button class="copy" type="button" data-copy="audio3" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>효과음 · 빗소리 배경 · SFX v3</h3><p class="use">사용 위치: Sound Effects(SFX v3) · 길이 15~20초 · Loop ON.</p><pre class="ptext" data-key="audio4"></pre><button class="copy" type="button" data-copy="audio4" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>배경음악 · 사극 타임슬립 · Eleven Music</h3><p class="use">사용 위치: Music(Eleven Music) · Instrumental · 20~30초 · 타이틀·시대 전환.</p><pre class="ptext" data-key="audio5"></pre><button class="copy" type="button" data-copy="audio5" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard"><h3>배경음악 · 로코 티키타카 · Eleven Music</h3><p class="use">사용 위치: Music(Eleven Music) · Instrumental · 15~20초 · 티키타카 대화.</p><pre class="ptext" data-key="audio6"></pre><button class="copy" type="button" data-copy="audio6" data-label="프롬프트 복사">프롬프트 복사</button></article></div></div>
+    <div class="tabs" role="tablist" aria-label="프롬프트 분류" data-group="prompts"><button class="tab" type="button" role="tab" id="tab-ptab-char" aria-controls="ptab-char" aria-selected="true" data-tab="ptab-char" data-label="캐릭터시트" data-var-counts="hero:2,place:3,scene:1,ratio:3">캐릭터시트<span class="count">4</span><span class="tvar" data-v="scene" aria-hidden="true">장면 1</span></button><button class="tab" type="button" role="tab" id="tab-ptab-expr" aria-controls="ptab-expr" aria-selected="false" data-tab="ptab-expr" data-label="표정/포즈" data-var-counts="hero:3,place:3,scene:1,ratio:4">표정/포즈<span class="count">4</span><span class="tvar" data-v="scene" aria-hidden="true">장면 1</span></button><button class="tab" type="button" role="tab" id="tab-ptab-scene" aria-controls="ptab-scene" aria-selected="false" data-tab="ptab-scene" data-label="장면 이미지" data-var-counts="hero:3,place:3,scene:3,ratio:4">장면 이미지<span class="count">4</span><span class="tvar" data-v="scene" aria-hidden="true">장면 3</span></button><button class="tab" type="button" role="tab" id="tab-ptab-video" aria-controls="ptab-video" aria-selected="false" data-tab="ptab-video" data-label="영상 모션" data-var-counts="hero:2,place:3,scene:4,ratio:4">영상 모션<span class="count">4</span><span class="tvar" data-v="scene" aria-hidden="true">장면 4</span></button><button class="tab" type="button" role="tab" id="tab-ptab-audio" aria-controls="ptab-audio" aria-selected="false" data-tab="ptab-audio" data-label="음성/효과음" data-var-counts="hero:1,place:2,scene:1,ratio:0">음성/효과음<span class="count">6</span><span class="tvar" data-v="scene" aria-hidden="true">장면 1</span></button></div><div class="tab-panel active" data-group="prompts" id="ptab-char" role="tabpanel" aria-labelledby="tab-ptab-char"><div class="pgrid"><article class="pcard" data-key="char1" data-vars="hero place ratio"><h3>마스터 캐릭터 시트 · 턴어라운드 4면</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip" data-v="ratio">비율</span><span class="vnote">턴어라운드 시트라 장면은 넣지 않아요</span></div><p class="use">사용 위치: 일레븐랩스 Image(Seedream 5.5) · 16:9 · 2K · 1장. 정면·3/4·측면·후면을 한 장에.</p><pre class="ptext" data-key="char1"></pre><button class="copy" type="button" data-copy="char1" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="char2" data-vars="hero place ratio"><h3>기본 캐릭터 시트 · 앞·측·뒤 + 표정 4컷</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip" data-v="ratio">비율</span><span class="vnote">캐릭터 시트라 장면은 넣지 않아요</span></div><p class="use">사용 위치: 캐릭터 시트 1장 고정 (Seedream 5.5). [ ] 안만 내 캐릭터로 바꿉니다.</p><pre class="ptext" data-key="char2"></pre><button class="copy" type="button" data-copy="char2" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="char3" data-vars=""><h3>실사 피부 질감 키워드</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip none">변수 없음</span><span class="vnote">고정 키워드라 변수는 쓰지 않아요</span></div><p class="use">사용 위치: 시트·장면 프롬프트 맨 끝에 붙이는 실사 피부 한 줄.</p><pre class="ptext" data-key="char3"></pre><button class="copy" type="button" data-copy="char3" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="char4" data-vars="place scene ratio"><h3>@Image 1 얼굴·의상 고정 문장</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="place">배경</span><span class="vchip on" data-v="scene">장면</span><span class="vchip" data-v="ratio">비율</span></div><p class="use">사용 위치: 장면 프롬프트 끝에 붙이는 한 줄. @Image 1 = 캐릭터 시트. [ ] 안 예시에 배경·장면이 바로 들어갑니다.</p><pre class="ptext" data-key="char4"></pre><button class="copy" type="button" data-copy="char4" data-label="프롬프트 복사">프롬프트 복사</button></article></div></div><div class="tab-panel" data-group="prompts" id="ptab-expr" role="tabpanel" aria-labelledby="tab-ptab-expr"><div class="pgrid"><article class="pcard" data-key="expr1" data-vars="hero place ratio"><h3>감정 표정 시트 4컷</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip" data-v="ratio">비율</span><span class="vnote">표정 시트라 장면은 넣지 않아요</span></div><p class="use">사용 위치: 표정 시트 1장 (Seedream 5.5 · 16:9 · 2K). 클로즈업 컷의 표정 기준.</p><pre class="ptext" data-key="expr1"></pre><button class="copy" type="button" data-copy="expr1" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="expr2" data-vars="hero place scene ratio"><h3>놀란 표정 클로즈업 컷 · 6요소</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip on" data-v="scene">장면</span><span class="vchip" data-v="ratio">비율</span></div><p class="use">사용 위치: 놀람·반전 장면의 클로즈업 컷.</p><pre class="ptext" data-key="expr2"></pre><button class="copy" type="button" data-copy="expr2" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="expr3" data-vars="ratio"><h3>표정만 바꾸기 · 한 가지 수정</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="ratio">비율</span><span class="vnote">표정만 바꾸는 수정 문장이라 비율만 바뀌어요</span></div><p class="use">사용 위치: 표정이 어긋난 컷 하나만 고칠 때.</p><pre class="ptext" data-key="expr3"></pre><button class="copy" type="button" data-copy="expr3" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="expr4" data-vars="hero place ratio"><h3>웃는 표정 클로즈업 · 로코 반응 컷</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip" data-v="ratio">비율</span><span class="vnote">반응 컷이라 장면은 넣지 않아요</span></div><p class="use">사용 위치: 티키타카 대화의 반응 컷.</p><pre class="ptext" data-key="expr4"></pre><button class="copy" type="button" data-copy="expr4" data-label="프롬프트 복사">프롬프트 복사</button></article></div></div><div class="tab-panel" data-group="prompts" id="ptab-scene" role="tabpanel" aria-labelledby="tab-ptab-scene"><div class="pgrid"><article class="pcard" data-key="scene1" data-vars="hero place scene ratio"><h3>장면 프롬프트 6요소 빈칸 템플릿</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip on" data-v="scene">장면</span><span class="vchip" data-v="ratio">비율</span></div><p class="use">사용 위치: 모든 장면 컷의 기본 틀 (Seedream 5.5 · 2K). 누가·어디서·무엇을·표정·조명·카메라.</p><pre class="ptext" data-key="scene1"></pre><button class="copy" type="button" data-copy="scene1" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="scene2" data-vars="hero place scene ratio"><h3>완성형 장면 컷 · 국문</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip on" data-v="scene">장면</span><span class="vchip" data-v="ratio">비율</span></div><p class="use">사용 위치: 첫 컷·와이드 장면. 16:9 유튜브 롱폼 기준.</p><pre class="ptext" data-key="scene2"></pre><button class="copy" type="button" data-copy="scene2" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="scene3" data-vars="hero place scene ratio"><h3>구조화 영문 장면 프롬프트</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip on" data-v="scene">장면</span><span class="vchip" data-v="ratio">비율</span></div><p class="use">사용 위치: 장면 컷을 영문으로 구조화해 뽑을 때.</p><pre class="ptext" data-key="scene3"></pre><button class="copy" type="button" data-copy="scene3" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="scene4" data-vars="ratio"><h3>실패한 컷만 고치는 수정 프롬프트</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="ratio">비율</span><span class="vnote">어긋난 컷만 고치는 문장이라 비율만 바뀌어요</span></div><p class="use">사용 위치: 얼굴·소품이 어긋난 컷 하나만 다시 뽑을 때.</p><pre class="ptext" data-key="scene4"></pre><button class="copy" type="button" data-copy="scene4" data-label="프롬프트 복사">프롬프트 복사</button></article></div></div><div class="tab-panel" data-group="prompts" id="ptab-video" role="tabpanel" aria-labelledby="tab-ptab-video"><div class="pgrid"><article class="pcard" data-key="vid1" data-vars="hero place scene ratio"><h3>Seedance 2.5 영상 프롬프트</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip on" data-v="scene">장면</span><span class="vchip" data-v="ratio">비율</span></div><p class="use">사용 위치: 일레븐랩스·매직라이트·Renoise의 Seedance 2.5 프롬프트 칸.</p><pre class="ptext" data-key="vid1"></pre><button class="copy" type="button" data-copy="vid1" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="vid2" data-vars="hero place scene ratio"><h3>10초 장면 클립 · 시작 프레임 @Image 1</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip on" data-v="scene">장면</span><span class="vchip" data-v="ratio">비율</span></div><p class="use">사용 위치: 완성된 장면 컷을 시작 프레임(@Image 1)으로 걸고 움직일 때.</p><pre class="ptext" data-key="vid2"></pre><button class="copy" type="button" data-copy="vid2" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="vid3" data-vars="place scene ratio"><h3>30초 한 번에 이어지는 장면</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="place">배경</span><span class="vchip on" data-v="scene">장면</span><span class="vchip" data-v="ratio">비율</span></div><p class="use">사용 위치: 30초를 한 번에 이어 뽑을 때. 480p로 먼저 확인.</p><pre class="ptext" data-key="vid3"></pre><button class="copy" type="button" data-copy="vid3" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="vid4" data-vars="scene ratio"><h3>카메라 무브 · 앵글 바꿔 이어 찍기</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip on" data-v="scene">장면</span><span class="vchip" data-v="ratio">비율</span><span class="vnote">@Image 1의 장면을 이어 쓰는 문장이라 장면·비율만 바뀌어요</span></div><p class="use">사용 위치: 같은 공간에서 앵글만 바꿔 이어 찍을 때.</p><pre class="ptext" data-key="vid4"></pre><button class="copy" type="button" data-copy="vid4" data-label="프롬프트 복사">프롬프트 복사</button></article></div></div><div class="tab-panel" data-group="prompts" id="ptab-audio" role="tabpanel" aria-labelledby="tab-ptab-audio"><div class="pgrid"><article class="pcard" data-key="audio1" data-vars="hero place scene"><h3>대사·나레이션 분리 · Eleven v4 / v3</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="hero">주인공</span><span class="vchip" data-v="place">배경</span><span class="vchip on" data-v="scene">장면</span></div><p class="use">사용 위치: ChatGPT에 붙여 대본을 TTS용 대사로 나눌 때.</p><pre class="ptext" data-key="audio1"></pre><button class="copy" type="button" data-copy="audio1" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="audio2" data-vars="place"><h3>감정 태그 대사 한 줄 · Eleven v4 / v3</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip" data-v="place">배경</span><span class="vnote">고정 대사라 배경만 바뀌어요</span></div><p class="use">사용 위치: 일레븐랩스 Text to Speech 대사 입력칸.</p><pre class="ptext" data-key="audio2"></pre><button class="copy" type="button" data-copy="audio2" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="audio3" data-vars=""><h3>효과음 · 문 열리는 소리 · SFX v3</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip none">변수 없음</span><span class="vnote">고정 효과음 문구라 변수는 쓰지 않아요</span></div><p class="use">사용 위치: Sound Effects(SFX v3) · 길이 4초 · Prompt influence 30%.</p><pre class="ptext" data-key="audio3"></pre><button class="copy" type="button" data-copy="audio3" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="audio4" data-vars=""><h3>효과음 · 빗소리 배경 · SFX v3</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip none">변수 없음</span><span class="vnote">고정 효과음 문구라 변수는 쓰지 않아요</span></div><p class="use">사용 위치: Sound Effects(SFX v3) · 길이 15~20초 · Loop ON.</p><pre class="ptext" data-key="audio4"></pre><button class="copy" type="button" data-copy="audio4" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="audio5" data-vars=""><h3>배경음악 · 사극 타임슬립 · Eleven Music</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip none">변수 없음</span><span class="vnote">고정 음악 문구라 변수는 쓰지 않아요</span></div><p class="use">사용 위치: Music(Eleven Music) · Instrumental · 20~30초 · 타이틀·시대 전환.</p><pre class="ptext" data-key="audio5"></pre><button class="copy" type="button" data-copy="audio5" data-label="프롬프트 복사">프롬프트 복사</button></article><article class="pcard" data-key="audio6" data-vars=""><h3>배경음악 · 로코 티키타카 · Eleven Music</h3><div class="vuse"><span class="vuse-l">반영 변수</span><span class="vchip none">변수 없음</span><span class="vnote">고정 음악 문구라 변수는 쓰지 않아요</span></div><p class="use">사용 위치: Music(Eleven Music) · Instrumental · 15~20초 · 티키타카 대화.</p><pre class="ptext" data-key="audio6"></pre><button class="copy" type="button" data-copy="audio6" data-label="프롬프트 복사">프롬프트 복사</button></article></div></div>
   </div>
 </section>
 
@@ -508,6 +590,30 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
     <p class="sec-lead">유튜브·틱톡은 그대로 두고 같은 회차를 함께 올릴 수 있습니다(비독점). 첫 회차는 무료로 열고 뒤 회차에서 수익을 만듭니다. 2026년 12월 각 공식 사이트 기준입니다.</p>
     <div class="plat-grid"><article class="plat"><div class="plat-top"><h3>키킥<small>KiKick</small></h3><a class="url" href="https://kikick.me/" target="_blank" rel="noopener">kikick.me</a></div><p class="tagline">AI 드라마 전용 연재 플랫폼. 회차마다 무료·유료를 크리에이터가 직접 정합니다.</p><div class="box"><span class="bt">수익 구조</span><p>회차 판매(유료 회차는 킥포인트 대여 48시간) · 무료 공개 전 미리보기 판매 · 멤버십 2027년 상반기 예정.</p></div><ul><li>앞 회차는 무료, 뒤 회차는 유료 · 회차마다 직접 설정</li><li>세로·가로 모두 한 편의 시리즈로 등록</li><li>유료 회차는 다른 곳에 무료로 공개 금지</li><li>전 작품 연령 등급 심의 · 성인물 불가 (2026-12-26 기준 41개 작품)</li></ul><a class="go" href="https://kikick.me/" target="_blank" rel="noopener">kikick.me 열기 ↗</a></article><article class="plat"><div class="plat-top"><h3>SCENE<small>씬드라마</small></h3><a class="url" href="https://scenedramas.com/" target="_blank" rel="noopener">scenedramas.com</a></div><p class="tagline">AI·실사 숏드라마 정주행 연재 플랫폼. 작품마다 회차가 순서대로 정리됩니다.</p><div class="box"><span class="bt">수익 구조</span><p>현재 무료 베타(결제·정산 없음). 유료 운영 준비 기준: 플러스 구독 수익 제작자 80% · 광고 수익 60% · 후원 전액.</p></div><ul><li>일반 업로드 최소 회차 없음 · 공모전은 5화 이상, 본편 1분 20초 이상</li><li>표지는 세로 2:3(1000×1500 권장) · 가로·세로 원본 등록</li><li>회차당 1GB · 재생시간 2시간 이하</li><li>등록 시 AI 활용 여부 표시 + 권리 동의 (2026-12-26 기준 138개 작품)</li></ul><a class="go" href="https://scenedramas.com/" target="_blank" rel="noopener">scenedramas.com 열기 ↗</a></article><article class="plat"><div class="plat-top"><h3>SHOWVY<small>쇼비</small></h3><a class="url" href="https://showvy.app/" target="_blank" rel="noopener">showvy.app</a></div><p class="tagline">글로벌 AI 숏드라마 플랫폼. 가입·업로드 무료, 1~2화는 무료, 3화부터 유료입니다.</p><div class="box hot"><span class="bt">지금 해 두면 좋은 것</span><p>2026-12-31까지 2화 이상 업로드하면 정식 런칭 시 유료 연재 자격이 생깁니다. 1·2화는 무료, 3화부터 유료입니다.</p></div><div class="box"><span class="bt">수익 구조</span><p>1~2화 무료, 3화부터 유료(유료 시작 회차는 크리에이터가 결정). 공식 런치 전 올린 시리즈는 런치와 함께 유료화.</p></div><ul><li>회차 수 제한 없음 · 회차당 최대 3분 · 만 18세 이상</li><li>가로·세로 모두 가능, 세로 썸네일 권장</li><li>한국어 대사에 자동 영어 자막 · 라이선스 비독점</li><li>실제 인물 AI 초상은 동의 필수 · 타인 IP 사용 금지</li></ul><a class="go" href="https://showvy.app/" target="_blank" rel="noopener">showvy.app 열기 ↗</a></article><article class="plat"><div class="plat-top"><h3>비글루 쇼케이스<small>Vigloo Showcase</small></h3><a class="url" href="https://www.vigloo.com/" target="_blank" rel="noopener">vigloo.com</a></div><p class="tagline">스푼랩스 비글루의 AI 숏드라마 전용 연재관 (2026-12-14 신설).</p><div class="box"><span class="bt">수익 구조</span><p>제안 → 심사 → 정식 계약 → 글로벌 공개. 시청 성과가 검증되면 비글루 정식 시리즈로 확장될 수 있습니다. 비글루 월 이용자 약 250만 명(한·미·일 중심).</p></div><ul><li>앱 안 ‘비글루 작품 제안하기’로 상시 접수</li><li>세로 · 회차 2분 내외 · 12개 언어 서비스</li><li>영상 완성도 · 콘텐츠 적정성 · 권리 준수 검토</li><li>광고 등 성과 연계 수익화는 단계적으로 도입 예정</li></ul><a class="go" href="https://www.vigloo.com/" target="_blank" rel="noopener">vigloo.com 열기 ↗</a></article></div>
     <p class="tnote">플랫폼 조건·배분·일정은 바뀔 수 있으니 올리기 전에 각 공식 사이트 안내를 확인하세요.</p>
+  </div>
+</section>
+
+<section class="sec" id="benchmarks">
+  <div class="wrap">
+    <span class="sec-label">04 · 레퍼런스 채널</span>
+    <h2>구독자 3천~1.5만, 조회수 5만+ AI 드라마 유튜브 15선</h2>
+    <p class="sec-lead">최근 키우는 채널 중 구독자 대비 조회수가 크게 터지는 작품형 채널만 골랐습니다. 2026년 12월 29일 유튜브 공개 화면 실측 기준이며, 장르별 필터와 바로가기 링크로 한눈에 볼 수 있습니다.</p>
+    <div class="bm-meta">
+      <span class="bm-chip">선정 기준 <b>구독자 3,000~15,000명</b></span>
+      <span class="bm-chip">대표 영상 <b>7.5만~170만 회</b></span>
+      <span class="bm-chip">총 <b>15개 채널</b> · 2026-12-29 실측</span>
+    </div>
+    <div class="bm-filters" id="bmFilters"><button type="button" class="bm-fbtn on" data-bm-filter="전체">전체</button><button type="button" class="bm-fbtn" data-bm-filter="사극·타임슬립">사극·타임슬립</button><button type="button" class="bm-fbtn" data-bm-filter="사극·판타지">사극·판타지</button><button type="button" class="bm-fbtn" data-bm-filter="로맨스·로판">로맨스·로판</button><button type="button" class="bm-fbtn" data-bm-filter="현대·사이다">현대·사이다</button></div>
+    <div class="bm-table-wrap">
+      <table class="bm-table">
+        <thead>
+          <tr><th>#</th><th>유튜브 채널</th><th>구독자</th><th>대표 조회수</th><th>장르</th><th>대표 작품</th><th>링크</th></tr>
+        </thead>
+        <tbody><tr data-bm-genre="현대·사이다"><td class="bm-num">1</td><td class="bm-name">사이다 드라마극장 말본</td><td class="bm-sub">5,430명</td><td class="bm-views">170만 회</td><td><span class="bm-genre">현대·사이다</span></td><td class="bm-work">청소부 아줌마가 회장님 1화 (참교육·반전극)</td><td><a class="bm-link" href="https://www.youtube.com/@RevengeDrama_iyp75" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="사극·타임슬립"><td class="bm-num">2</td><td class="bm-name">미완성미디어</td><td class="bm-sub">4,670명</td><td class="bm-views">75만 회</td><td><span class="bm-genre">사극·타임슬립</span></td><td class="bm-work">조선시대 주막에서 라면을 팔았더니 (1~3화 몰아보기)</td><td><a class="bm-link" href="https://www.youtube.com/@%EB%AF%B8%EC%99%84%EC%84%B1%EB%AF%B8%EB%94%94%EC%96%B4" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="사극·타임슬립"><td class="bm-num">3</td><td class="bm-name">왓이프(만약에) 채널</td><td class="bm-sub">1.45만 명</td><td class="bm-views">65.3만 회</td><td><span class="bm-genre">사극·타임슬립</span></td><td class="bm-work">공시생, 광해가 되다 1~5화 (대체역사)</td><td><a class="bm-link" href="https://www.youtube.com/@%EB%A7%8C%EC%95%BD%EC%97%90_%EC%B1%84%EB%84%90" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="사극·판타지"><td class="bm-num">4</td><td class="bm-name">Studio Glow</td><td class="bm-sub">8,980명</td><td class="bm-views">56.3만 회</td><td><span class="bm-genre">사극·판타지</span></td><td class="bm-work">천하진검 시즌1 1~15화 몰아보기 (무협·판타지)</td><td><a class="bm-link" href="https://www.youtube.com/@Studio_Glow-007" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="현대·사이다"><td class="bm-num">5</td><td class="bm-name">이매진 필름 | AI Studio</td><td class="bm-sub">1.37만 명</td><td class="bm-views">52.8만 회</td><td><span class="bm-genre">현대·사이다</span></td><td class="bm-work">특수부대 소녀 1~3화 몰아보기 (액션·참교육)</td><td><a class="bm-link" href="https://www.youtube.com/@ImagineFilms1-c4x" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="로맨스·로판"><td class="bm-num">6</td><td class="bm-name">첫눈 숏드라마</td><td class="bm-sub">1.25만 명</td><td class="bm-views">50.3만 회</td><td><span class="bm-genre">로맨스·로판</span></td><td class="bm-work">계약 결혼·재벌 남편 도망 아내 로맨스 숏드라마</td><td><a class="bm-link" href="https://www.youtube.com/@FirstSnowShortDramaKR" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="사극·판타지"><td class="bm-num">7</td><td class="bm-name">제로원필름</td><td class="bm-sub">4,430명</td><td class="bm-views">49.2만 회</td><td><span class="bm-genre">사극·판타지</span></td><td class="bm-work">200년 전 살려 준 여우가 빚 갚으러 왔다 (갚을 때까지 안 가)</td><td><a class="bm-link" href="https://www.youtube.com/@zeroonefilm_kr" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="사극·타임슬립"><td class="bm-num">8</td><td class="bm-name">땅콩빌딩</td><td class="bm-sub">9,780명</td><td class="bm-views">41.4만 회</td><td><span class="bm-genre">사극·타임슬립</span></td><td class="bm-work">왕의 얼굴을 보면 죽는 궁에 250년 뒤 궁녀로 떨어졌다</td><td><a class="bm-link" href="https://www.youtube.com/@peanutbuilding" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="현대·사이다"><td class="bm-num">9</td><td class="bm-name">새벽서사</td><td class="bm-sub">6,580명</td><td class="bm-views">20.5만 회</td><td><span class="bm-genre">현대·사이다</span></td><td class="bm-work">평범한 직업이라던 외삼촌들, 알고 보니 엄청난 능력자</td><td><a class="bm-link" href="https://www.youtube.com/@%EC%83%88%EB%B2%BD%EC%84%9C%EC%82%AC" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="로맨스·로판"><td class="bm-num">10</td><td class="bm-name">hundgreen 헌드그린</td><td class="bm-sub">6,580명</td><td class="bm-views">19.5만 회</td><td><span class="bm-genre">로맨스·로판</span></td><td class="bm-work">황태자가 남장시종에게 집착한다 EP.01</td><td><a class="bm-link" href="https://www.youtube.com/@hundgreen" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="로맨스·로판"><td class="bm-num">11</td><td class="bm-name">Solshu Studio</td><td class="bm-sub">9,130명</td><td class="bm-views">14.3만 회</td><td><span class="bm-genre">로맨스·로판</span></td><td class="bm-work">비밀의 약혼녀 EP.01 뜻밖의 첫 만남</td><td><a class="bm-link" href="https://www.youtube.com/@solshustudio" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="사극·타임슬립"><td class="bm-num">12</td><td class="bm-name">다잇소 스튜디오</td><td class="bm-sub">5,100명</td><td class="bm-views">13.1만 회</td><td><span class="bm-genre">사극·타임슬립</span></td><td class="bm-work">조선 다잇소 시즌1 1~20화 몰아보기 (미래 물건)</td><td><a class="bm-link" href="https://www.youtube.com/@Daitso_Studio" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="사극·타임슬립"><td class="bm-num">13</td><td class="bm-name">화연서가</td><td class="bm-sub">6,620명</td><td class="bm-views">11.5만 회</td><td><span class="bm-genre">사극·타임슬립</span></td><td class="bm-work">화연아씨 1~4화 몰아보기 (조선 아씨가 된 여경)</td><td><a class="bm-link" href="https://www.youtube.com/@hwayeon_drama" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="사극·타임슬립"><td class="bm-num">14</td><td class="bm-name">신조주 영화관</td><td class="bm-sub">8,860명</td><td class="bm-views">10.5만 회</td><td><span class="bm-genre">사극·타임슬립</span></td><td class="bm-work">매일 타임슬립해 고대에서 쌀 10톤을 팔던 청년</td><td><a class="bm-link" href="https://www.youtube.com/@%EC%8B%A0%EC%A1%B0%EC%A3%BC%EC%98%81%ED%99%94%EA%B4%80" target="_blank" rel="noopener">채널 보기 →</a></td></tr><tr data-bm-genre="현대·사이다"><td class="bm-num">15</td><td class="bm-name">홈런드라마</td><td class="bm-sub">4,750명</td><td class="bm-views">7.5만 회</td><td><span class="bm-genre">현대·사이다</span></td><td class="bm-work">아버지 노점 탐내는 사채업자 소굴 초토화 (단편 완결)</td><td><a class="bm-link" href="https://www.youtube.com/@homerundrama" target="_blank" rel="noopener">채널 보기 →</a></td></tr></tbody>
+      </table>
+    </div>
+    <div class="bm-cards"><div class="bm-card" data-bm-genre="현대·사이다"><div class="bm-card-top"><span class="bm-card-title">1. 사이다 드라마극장 말본</span><span class="bm-genre">현대·사이다</span></div><div class="bm-card-stats"><span>구독자 5,430명</span><span>대표작 <b>170만 회</b></span></div><div class="bm-card-work">청소부 아줌마가 회장님 1화 (참교육·반전극)</div><a class="bm-link" href="https://www.youtube.com/@RevengeDrama_iyp75" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="사극·타임슬립"><div class="bm-card-top"><span class="bm-card-title">2. 미완성미디어</span><span class="bm-genre">사극·타임슬립</span></div><div class="bm-card-stats"><span>구독자 4,670명</span><span>대표작 <b>75만 회</b></span></div><div class="bm-card-work">조선시대 주막에서 라면을 팔았더니 (1~3화 몰아보기)</div><a class="bm-link" href="https://www.youtube.com/@%EB%AF%B8%EC%99%84%EC%84%B1%EB%AF%B8%EB%94%94%EC%96%B4" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="사극·타임슬립"><div class="bm-card-top"><span class="bm-card-title">3. 왓이프(만약에) 채널</span><span class="bm-genre">사극·타임슬립</span></div><div class="bm-card-stats"><span>구독자 1.45만 명</span><span>대표작 <b>65.3만 회</b></span></div><div class="bm-card-work">공시생, 광해가 되다 1~5화 (대체역사)</div><a class="bm-link" href="https://www.youtube.com/@%EB%A7%8C%EC%95%BD%EC%97%90_%EC%B1%84%EB%84%90" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="사극·판타지"><div class="bm-card-top"><span class="bm-card-title">4. Studio Glow</span><span class="bm-genre">사극·판타지</span></div><div class="bm-card-stats"><span>구독자 8,980명</span><span>대표작 <b>56.3만 회</b></span></div><div class="bm-card-work">천하진검 시즌1 1~15화 몰아보기 (무협·판타지)</div><a class="bm-link" href="https://www.youtube.com/@Studio_Glow-007" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="현대·사이다"><div class="bm-card-top"><span class="bm-card-title">5. 이매진 필름 | AI Studio</span><span class="bm-genre">현대·사이다</span></div><div class="bm-card-stats"><span>구독자 1.37만 명</span><span>대표작 <b>52.8만 회</b></span></div><div class="bm-card-work">특수부대 소녀 1~3화 몰아보기 (액션·참교육)</div><a class="bm-link" href="https://www.youtube.com/@ImagineFilms1-c4x" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="로맨스·로판"><div class="bm-card-top"><span class="bm-card-title">6. 첫눈 숏드라마</span><span class="bm-genre">로맨스·로판</span></div><div class="bm-card-stats"><span>구독자 1.25만 명</span><span>대표작 <b>50.3만 회</b></span></div><div class="bm-card-work">계약 결혼·재벌 남편 도망 아내 로맨스 숏드라마</div><a class="bm-link" href="https://www.youtube.com/@FirstSnowShortDramaKR" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="사극·판타지"><div class="bm-card-top"><span class="bm-card-title">7. 제로원필름</span><span class="bm-genre">사극·판타지</span></div><div class="bm-card-stats"><span>구독자 4,430명</span><span>대표작 <b>49.2만 회</b></span></div><div class="bm-card-work">200년 전 살려 준 여우가 빚 갚으러 왔다 (갚을 때까지 안 가)</div><a class="bm-link" href="https://www.youtube.com/@zeroonefilm_kr" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="사극·타임슬립"><div class="bm-card-top"><span class="bm-card-title">8. 땅콩빌딩</span><span class="bm-genre">사극·타임슬립</span></div><div class="bm-card-stats"><span>구독자 9,780명</span><span>대표작 <b>41.4만 회</b></span></div><div class="bm-card-work">왕의 얼굴을 보면 죽는 궁에 250년 뒤 궁녀로 떨어졌다</div><a class="bm-link" href="https://www.youtube.com/@peanutbuilding" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="현대·사이다"><div class="bm-card-top"><span class="bm-card-title">9. 새벽서사</span><span class="bm-genre">현대·사이다</span></div><div class="bm-card-stats"><span>구독자 6,580명</span><span>대표작 <b>20.5만 회</b></span></div><div class="bm-card-work">평범한 직업이라던 외삼촌들, 알고 보니 엄청난 능력자</div><a class="bm-link" href="https://www.youtube.com/@%EC%83%88%EB%B2%BD%EC%84%9C%EC%82%AC" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="로맨스·로판"><div class="bm-card-top"><span class="bm-card-title">10. hundgreen 헌드그린</span><span class="bm-genre">로맨스·로판</span></div><div class="bm-card-stats"><span>구독자 6,580명</span><span>대표작 <b>19.5만 회</b></span></div><div class="bm-card-work">황태자가 남장시종에게 집착한다 EP.01</div><a class="bm-link" href="https://www.youtube.com/@hundgreen" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="로맨스·로판"><div class="bm-card-top"><span class="bm-card-title">11. Solshu Studio</span><span class="bm-genre">로맨스·로판</span></div><div class="bm-card-stats"><span>구독자 9,130명</span><span>대표작 <b>14.3만 회</b></span></div><div class="bm-card-work">비밀의 약혼녀 EP.01 뜻밖의 첫 만남</div><a class="bm-link" href="https://www.youtube.com/@solshustudio" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="사극·타임슬립"><div class="bm-card-top"><span class="bm-card-title">12. 다잇소 스튜디오</span><span class="bm-genre">사극·타임슬립</span></div><div class="bm-card-stats"><span>구독자 5,100명</span><span>대표작 <b>13.1만 회</b></span></div><div class="bm-card-work">조선 다잇소 시즌1 1~20화 몰아보기 (미래 물건)</div><a class="bm-link" href="https://www.youtube.com/@Daitso_Studio" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="사극·타임슬립"><div class="bm-card-top"><span class="bm-card-title">13. 화연서가</span><span class="bm-genre">사극·타임슬립</span></div><div class="bm-card-stats"><span>구독자 6,620명</span><span>대표작 <b>11.5만 회</b></span></div><div class="bm-card-work">화연아씨 1~4화 몰아보기 (조선 아씨가 된 여경)</div><a class="bm-link" href="https://www.youtube.com/@hwayeon_drama" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="사극·타임슬립"><div class="bm-card-top"><span class="bm-card-title">14. 신조주 영화관</span><span class="bm-genre">사극·타임슬립</span></div><div class="bm-card-stats"><span>구독자 8,860명</span><span>대표작 <b>10.5만 회</b></span></div><div class="bm-card-work">매일 타임슬립해 고대에서 쌀 10톤을 팔던 청년</div><a class="bm-link" href="https://www.youtube.com/@%EC%8B%A0%EC%A1%B0%EC%A3%BC%EC%98%81%ED%99%94%EA%B4%80" target="_blank" rel="noopener">채널 보기 →</a></div><div class="bm-card" data-bm-genre="현대·사이다"><div class="bm-card-top"><span class="bm-card-title">15. 홈런드라마</span><span class="bm-genre">현대·사이다</span></div><div class="bm-card-stats"><span>구독자 4,750명</span><span>대표작 <b>7.5만 회</b></span></div><div class="bm-card-work">아버지 노점 탐내는 사채업자 소굴 초토화 (단편 완결)</div><a class="bm-link" href="https://www.youtube.com/@homerundrama" target="_blank" rel="noopener">채널 보기 →</a></div></div>
+    <p class="tnote">구독자 수와 조회수는 시점에 따라 계속 바뀝니다. 각 채널의 몰아보기 구성·첫 3초 훅·썸네일 문구를 참고해 내 작품에 적용해 보세요.</p>
   </div>
 </section>
 </main>
@@ -531,7 +637,7 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
   </figure>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="tpls">{"char1": "master reference sheet, character turnaround of {{hero}}, full body, four views side by side in one row: front view, three-quarter view, side profile view, back view, neutral standing pose, same face, same hairstyle and same outfit in every view, styling inspired by {{place}}, cinematic lighting, photorealistic, ultra detailed fabric texture, soft studio light, plain light grey background, consistent proportions, {{ratio}}, no text, no labels, no watermark, no logo", "char2": "{{hero}} · [성별·나이]의 [역할]. [얼굴형·헤어·헤어밴드], [의상: 저고리 색·깃·앞치마], [체형]. 정면·측면·후면 전신과 표정 4컷(웃음·놀람·무표정·울먹임)을 한 장에. 밝은 회색 스튜디오 배경, 전신이 잘리지 않게. {{place}} 느낌. {{ratio}}.\n\n실사 피부 질감: Extremely realistic human skin with visible pores, fine individual hair strands, natural skin imperfections, no beauty filter, no porcelain skin. fully original characters. No resemblance to any real person.", "char3": "Extremely realistic human skin with visible pores, fine individual hair strands, natural skin imperfections, no beauty filter, no porcelain skin, no plastic smoothing. fully original characters. No resemblance to any real person.", "char4": "Keep the exact same face, hairstyle and body proportions as @Image 1. Keep the same outfit as @Image 1. [바꿀 것은 한 가지만: 예) standing in {{place}}, stunned expression]. Photorealistic, cinematic lighting, {{ratio}}, no text, no watermark, no logo", "expr1": "master reference sheet, expression sheet of {{hero}}, four head-and-shoulders portraits in one row: gentle smile, surprised, determined, sad, same face, same hairstyle and same outfit in every frame, {{place}} styling, soft studio lighting, photorealistic, plain light grey background, cinematic film still, {{ratio}}, no text, no labels, no watermark", "expr2": "[누가] {{hero}}\n[어디서] {{place}}\n[무엇을] {{scene}}\n[표정] 눈을 크게 뜨고 입이 살짝 벌어진 놀란 표정\n[조명] 따뜻한 시네마틱 조명, 얕은 심도\n[카메라] 클로즈업, 아이 레벨\n[비율] {{ratio}}\n얼굴과 의상은 @Image 1과 동일. 영화 스틸 같은 실사 질감. 글자·워터마크·로고 없음.", "expr3": "The same image as @Image 1. Keep the face, hairstyle, outfit, pose and background identical. Change only this one thing: make the expression a gentle smile. Do not change anything else. Photorealistic, {{ratio}}, no text, no watermark, no logo", "expr4": "{{hero}} in {{place}}, close-up shot, bursting into a bright smile, warm golden hour light, shallow depth of field, same face and hairstyle as @Image 1, photorealistic film still, {{ratio}}, no text, no watermark, no logo", "scene1": "[누가] {{hero}} · [의상·소품]\n[어디서] {{place}} · [장소·시간]\n[무엇을] {{scene}}\n[표정] [감정 상태]\n[조명] [밝기·색감]\n[카메라] [앵글·거리]\n[비율] {{ratio}}\n얼굴과 의상은 @Image 1과 동일. 실사 영화 스틸 질감. 글자·워터마크·로고 없음.", "scene2": "{{place}} 마당, 바람에 흩날리는 붉은 꽃잎. {{hero}}가 카메라를 바라보며 놀란 표정을 짓는다. 카메라가 천천히 뒤로 빠지며 전신이 드러나고, 시네마틱 조명과 얕은 심도. 얼굴과 의상은 @Image 1과 동일. {{ratio}}, 글자·워터마크·로고 없음.", "scene3": "[Subject] {{hero}}, in {{place}}\n[Action] {{scene}}, one clear action, natural expression\n[Style] cinematic film still, photorealistic, {{ratio}}, 35mm film grain\n[Keep] same face, hairstyle and outfit as @Image 1\n[No] text, watermark, logo, lettering, signage", "scene4": "The same image as @Image 1. Keep the face, hairstyle, outfit, pose and background identical. Change only this one thing: [바꿀 것 하나: 예) 헤어밴드를 이마 위로 수평으로]. Fix this problem: [문제점: 예) 벨트 색이 빨간색으로 바뀜]. Do not change anything else. Photorealistic, {{ratio}}, no text, no watermark, no logo", "vid1": "캐릭터의 일관성을 유지하고, 스토리보드 [6]장을 활용해 장면에 맞는 대사를 넣어 줘. [480p · 30초 · {{ratio}}].\n레퍼런스: @이미지1 [남자 주인공] · @이미지2 {{hero}} · @오디오1 [남자 목소리] · @오디오2 [여자 목소리]", "vid2": "Cinematic 10-second clip. Start frame: @Image 1. {{hero}} wearing the same outfit slowly turns around in {{place}}, hair and fabric moving gently in the wind, camera slowly pushes in, cinematic atmosphere, natural lighting, one continuous shot, one clear action, no cuts, no camera shake, no subtitles, no text, {{ratio}}", "vid3": "{{place}}에서 이어지는 30초 한 장면. {{scene}}. 첫 장면에서 행동, 마무리 반응 순서로 자연스럽게 이어지고, 카메라가 천천히 뒤로 빠지며 전신이 드러났다가 다시 다가간다. 시네마틱 조명, 얕은 심도, @Image 1과 같은 얼굴·의상, 컷 없이 한 번에, 자막·글자 없음, {{ratio}}.", "vid4": "Same scene and same character as @Image 1. {{ratio}}. Camera movement: slow dolly in from medium wide to medium shot. Action: {{scene}}. Keep the background, lighting and outfit identical. No cut, no zoom jump, no subtitles, no text.", "audio1": "너는 드라마 대본 편집자다. 아래 대본 초안을 AI 음성(TTS)으로 바로 읽을 수 있게 [대사]와 [나레이션]으로 분리해 줘.\n\n[설정] 주인공 {{hero}} · 배경 {{place}} · 장면 {{scene}}\n\n[대본 초안]\n(여기에 내가 쓴 1화 초안을 붙여넣기)\n\n[규칙]\n· 한 줄은 한 호흡, 최대 25자로 끊고 화자 이름은 \"{{hero}}: \"처럼 앞에 고정\n· 나레이션은 \"나레이션: \"으로 분리, 대사는 따옴표 없이 그대로 읽히게\n· 숫자·영문·약어는 읽는 대로 한글로 (예: 5시 → 다섯 시)\n· 감정이 필요한 곳에는 대사 앞에 [whispers] [shouts] [laughs] [sighs] [curious] 중 하나만\n· 상황 설명은 대사로 읽히지 않게 [화면]으로 따로 표시\n\n[출력] 시간 순서대로 [화면] → [대사 또는 나레이션] 순으로 정리해 줘.", "audio2": "[curious] 여기가… {{place}}라고? 잠깐만, 내 옷은 왜 이렇게 바뀐 거야? [sighs] 아, 진짜 깜짝이야.", "audio3": "Heavy wooden palace door creaking open slowly, old iron hinges, deep hollow echo in a quiet hall, close perspective, cinematic foley", "audio4": "Soft rain falling on a traditional tiled roof, distant rain on wet stone courtyard, quiet night ambience, seamless loop", "audio5": "Historical fantasy fusion, mysterious epic mood, daegeum flute, gayageum, haegeum, deep taiko drums, 96 BPM, Joseon court meets modern cinematic score, hybrid orchestral production, instrumental", "audio6": "Quirky romantic comedy, playful bouncy mood, pizzicato strings, marimba, light acoustic guitar, hand claps, 112 BPM, modern K-drama sitcom, polished production, instrumental", "guide_example": "{{place}} 마당, 바람에 흩날리는 붉은 꽃잎. {{hero}}가 카메라를 바라보며 놀란 표정을 짓는다. 카메라가 천천히 뒤로 빠지며 전신이 드러나고, 시네마틱 조명과 얕은 심도. {{ratio}}", "cam_ss_ecu": "extreme close-up, eyes filling the frame, macro detail, shallow depth of field", "cam_ss_cu": "close-up shot, head and shoulders, shallow depth of field, emotional expression", "cam_ss_ms": "medium shot, waist up, cinematic lighting, shallow depth of field", "cam_ss_ws": "wide shot, full body, establishing shot, environment visible", "cam_ang_eye": "eye-level shot, neutral perspective, natural eye height", "cam_ang_low": "low angle shot, worm's-eye view, looking up, dramatic, powerful", "cam_ang_high": "high angle shot, looking down, vulnerable, small in frame", "cam_ang_ots": "over-the-shoulder shot, foreground shoulder silhouette, shallow depth of field, dialogue scene", "cam_move_dolly": "slow dolly in, push-in, camera moves toward subject", "cam_move_pan": "slow pan, camera rotates left to right", "cam_move_track": "tracking shot, camera follows the subject, side view", "cam_move_drone": "drone shot rising, crane up, aerial reveal", "cam_f1": "low angle + dolly in + close-up", "cam_f2": "over-the-shoulder + shallow depth of field", "cam_f3": "wide establishing shot + slow pan"}</script><script>
+<script type="application/json" id="tpls">{"char1": "master reference sheet, character turnaround of {{hero}}, full body, four views side by side in one row: front view, three-quarter view, side profile view, back view, neutral standing pose, same face, same hairstyle and same outfit in every view, styling inspired by {{place}}, cinematic lighting, photorealistic, ultra detailed fabric texture, soft studio light, plain light grey background, consistent proportions, {{ratio}}, no text, no labels, no watermark, no logo", "char2": "{{hero}} · [성별·나이]의 [역할]. [얼굴형·헤어·헤어밴드], [의상: 저고리 색·깃·앞치마], [체형]. 정면·측면·후면 전신과 표정 4컷(웃음·놀람·무표정·울먹임)을 한 장에. 밝은 회색 스튜디오 배경, 전신이 잘리지 않게. {{place}} 느낌. {{ratio}}.\n\n실사 피부 질감: Extremely realistic human skin with visible pores, fine individual hair strands, natural skin imperfections, no beauty filter, no porcelain skin. fully original characters. No resemblance to any real person.", "char3": "Extremely realistic human skin with visible pores, fine individual hair strands, natural skin imperfections, no beauty filter, no porcelain skin, no plastic smoothing. fully original characters. No resemblance to any real person.", "char4": "Keep the exact same face, hairstyle and body proportions as @Image 1. Keep the same outfit as @Image 1. [바꿀 것은 한 가지만: 예) {{place}} · {{scene}}]. Photorealistic, cinematic lighting, {{ratio}}, no text, no watermark, no logo", "expr1": "master reference sheet, expression sheet of {{hero}}, four head-and-shoulders portraits in one row: gentle smile, surprised, determined, sad, same face, same hairstyle and same outfit in every frame, {{place}} styling, soft studio lighting, photorealistic, plain light grey background, cinematic film still, {{ratio}}, no text, no labels, no watermark", "expr2": "[누가] {{hero}}\n[어디서] {{place}}\n[무엇을] {{scene}}\n[표정] 눈을 크게 뜨고 입이 살짝 벌어진 놀란 표정\n[조명] 따뜻한 시네마틱 조명, 얕은 심도\n[카메라] 클로즈업, 아이 레벨\n[비율] {{ratio}}\n얼굴과 의상은 @Image 1과 동일. 영화 스틸 같은 실사 질감. 글자·워터마크·로고 없음.", "expr3": "The same image as @Image 1. Keep the face, hairstyle, outfit, pose and background identical. Change only this one thing: make the expression a gentle smile. Do not change anything else. Photorealistic, {{ratio}}, no text, no watermark, no logo", "expr4": "{{hero}} in {{place}}, close-up shot, bursting into a bright smile, warm golden hour light, shallow depth of field, same face and hairstyle as @Image 1, photorealistic film still, {{ratio}}, no text, no watermark, no logo", "scene1": "[누가] {{hero}} · [의상·소품]\n[어디서] {{place}} · [장소·시간]\n[무엇을] {{scene}}\n[표정] [감정 상태]\n[조명] [밝기·색감]\n[카메라] [앵글·거리]\n[비율] {{ratio}}\n얼굴과 의상은 @Image 1과 동일. 실사 영화 스틸 질감. 글자·워터마크·로고 없음.", "scene2": "{{place}}. {{scene}}. {{hero}}가 카메라를 바라본다. 카메라가 천천히 뒤로 빠지며 전신이 드러나고, 시네마틱 조명과 얕은 심도. 얼굴과 의상은 @Image 1과 동일. {{ratio}}, 글자·워터마크·로고 없음.", "scene3": "[Subject] {{hero}}, in {{place}}\n[Action] {{scene}}, one clear action, natural expression\n[Style] cinematic film still, photorealistic, {{ratio}}, 35mm film grain\n[Keep] same face, hairstyle and outfit as @Image 1\n[No] text, watermark, logo, lettering, signage", "scene4": "The same image as @Image 1. Keep the face, hairstyle, outfit, pose and background identical. Change only this one thing: [바꿀 것 하나: 예) 헤어밴드를 이마 위로 수평으로]. Fix this problem: [문제점: 예) 벨트 색이 빨간색으로 바뀜]. Do not change anything else. Photorealistic, {{ratio}}, no text, no watermark, no logo", "vid1": "캐릭터의 일관성을 유지하고, 스토리보드 [6]장을 활용해 아래 장면에 맞는 대사를 넣어 줘.\n장면: {{scene}} · 배경: {{place}}\n[480p · 30초 · {{ratio}}].\n레퍼런스: @이미지1 [남자 주인공] · @이미지2 {{hero}} · @오디오1 [남자 목소리] · @오디오2 [여자 목소리]", "vid2": "Cinematic 10-second clip. Start frame: @Image 1. {{hero}} wearing the same outfit, {{scene}}, in {{place}}, hair and fabric moving gently in the wind, camera slowly pushes in, cinematic atmosphere, natural lighting, one continuous shot, one clear action, no cuts, no camera shake, no subtitles, no text, {{ratio}}", "vid3": "{{place}}에서 이어지는 30초 한 장면. {{scene}}. 첫 장면에서 행동, 마무리 반응 순서로 자연스럽게 이어지고, 카메라가 천천히 뒤로 빠지며 전신이 드러났다가 다시 다가간다. 시네마틱 조명, 얕은 심도, @Image 1과 같은 얼굴·의상, 컷 없이 한 번에, 자막·글자 없음, {{ratio}}.", "vid4": "Same scene and same character as @Image 1. {{ratio}}. Camera movement: slow dolly in from medium wide to medium shot. Action: {{scene}}. Keep the background, lighting and outfit identical. No cut, no zoom jump, no subtitles, no text.", "audio1": "너는 드라마 대본 편집자다. 아래 대본 초안을 AI 음성(TTS)으로 바로 읽을 수 있게 [대사]와 [나레이션]으로 분리해 줘.\n\n[설정] 주인공 {{hero}} · 배경 {{place}} · 장면 {{scene}}\n\n[대본 초안]\n(여기에 내가 쓴 1화 초안을 붙여넣기)\n\n[규칙]\n· 한 줄은 한 호흡, 최대 25자로 끊고 화자 이름은 \"{{hero}}: \"처럼 앞에 고정\n· 나레이션은 \"나레이션: \"으로 분리, 대사는 따옴표 없이 그대로 읽히게\n· 숫자·영문·약어는 읽는 대로 한글로 (예: 5시 → 다섯 시)\n· 감정이 필요한 곳에는 대사 앞에 [whispers] [shouts] [laughs] [sighs] [curious] 중 하나만\n· 상황 설명은 대사로 읽히지 않게 [화면]으로 따로 표시\n\n[출력] 시간 순서대로 [화면] → [대사 또는 나레이션] 순으로 정리해 줘.", "audio2": "[curious] 여기가… {{place}}라고? 잠깐만, 내 옷은 왜 이렇게 바뀐 거야? [sighs] 아, 진짜 깜짝이야.", "audio3": "Heavy wooden palace door creaking open slowly, old iron hinges, deep hollow echo in a quiet hall, close perspective, cinematic foley", "audio4": "Soft rain falling on a traditional tiled roof, distant rain on wet stone courtyard, quiet night ambience, seamless loop", "audio5": "Historical fantasy fusion, mysterious epic mood, daegeum flute, gayageum, haegeum, deep taiko drums, 96 BPM, Joseon court meets modern cinematic score, hybrid orchestral production, instrumental", "audio6": "Quirky romantic comedy, playful bouncy mood, pizzicato strings, marimba, light acoustic guitar, hand claps, 112 BPM, modern K-drama sitcom, polished production, instrumental", "guide_example": "{{place}}. {{scene}}. {{hero}}가 카메라를 바라본다. 카메라가 천천히 뒤로 빠지며 전신이 드러나고, 시네마틱 조명과 얕은 심도. {{ratio}}", "cam_ss_ecu": "extreme close-up, eyes filling the frame, macro detail, shallow depth of field", "cam_ss_cu": "close-up shot, head and shoulders, shallow depth of field, emotional expression", "cam_ss_ms": "medium shot, waist up, cinematic lighting, shallow depth of field", "cam_ss_ws": "wide shot, full body, establishing shot, environment visible", "cam_ang_eye": "eye-level shot, neutral perspective, natural eye height", "cam_ang_low": "low angle shot, worm's-eye view, looking up, dramatic, powerful", "cam_ang_high": "high angle shot, looking down, vulnerable, small in frame", "cam_ang_ots": "over-the-shoulder shot, foreground shoulder silhouette, shallow depth of field, dialogue scene", "cam_move_dolly": "slow dolly in, push-in, camera moves toward subject", "cam_move_pan": "slow pan, camera rotates left to right", "cam_move_track": "tracking shot, camera follows the subject, side view", "cam_move_drone": "drone shot rising, crane up, aerial reveal", "cam_f1": "low angle + dolly in + close-up", "cam_f2": "over-the-shoulder + shallow depth of field", "cam_f3": "wide establishing shot + slow pan"}</script><script>
 (function(){
   'use strict';
   var TPL = JSON.parse(document.getElementById('tpls').textContent);
@@ -540,19 +646,193 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
   Object.keys(DEFAULTS).forEach(function(k){ VARS[k] = DEFAULTS[k]; });
 
   /* ---------- variable substitution ---------- */
-  function renderPrompts(){
+  var VAR_LABEL = {hero:'주인공', place:'배경', scene:'장면', ratio:'비율'};
+  var TAB_ORDER = ['ptab-scene', 'ptab-video', 'ptab-expr', 'ptab-char', 'ptab-audio'];
+  var TAB_LABEL = {};
+  document.querySelectorAll('.tabs[data-group="prompts"] .tab').forEach(function(b){
+    TAB_LABEL[b.getAttribute('aria-controls')] = b.getAttribute('data-label') || '';
+  });
+  function escHtml(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function activePromptTab(){
+    var p = document.querySelector('.tab-panel[data-group="prompts"].active');
+    return p ? p.id : null;
+  }
+  function tabCounts(varKey){
+    var out = [];
+    document.querySelectorAll('.tab-panel[data-group="prompts"]').forEach(function(panel){
+      var n = panel.querySelectorAll('.pcard[data-vars~="' + varKey + '"]').length;
+      if(n > 0) out.push({id: panel.id, label: TAB_LABEL[panel.id] || '', n: n});
+    });
+    out.sort(function(a, b){ return TAB_ORDER.indexOf(a.id) - TAB_ORDER.indexOf(b.id); });
+    return out;
+  }
+  function countAll(varKey){
+    return document.querySelectorAll('.pcard[data-vars~="' + varKey + '"]').length;
+  }
+  function promptHTML(tpl, changed){
+    var out = '', last = 0, m;
+    var re = /\{\{(\w+)\}\}/g;
+    while((m = re.exec(tpl))){
+      out += escHtml(tpl.slice(last, m.index));
+      var k = m[1];
+      if(Object.prototype.hasOwnProperty.call(VARS, k)){
+        var cls = 'vtag vtag-' + k + (changed === k ? ' vflash' : '');
+        out += '<span class="' + cls + '" data-v="' + k + '">' + escHtml(VARS[k]) + '</span>';
+      } else {
+        out += escHtml(m[0]);
+      }
+      last = re.lastIndex;
+    }
+    out += escHtml(tpl.slice(last));
+    return out;
+  }
+  function plainPrompt(key){
+    return TPL[key] ? TPL[key].replace(/\{\{(\w+)\}\}/g, function(m, k){
+      return Object.prototype.hasOwnProperty.call(VARS, k) ? VARS[k] : m;
+    }) : '';
+  }
+  function renderPrompts(changed){
     Object.keys(TPL).forEach(function(key){
       var el = document.querySelector('.ptext[data-key="' + key + '"]');
       if(!el) return;
-      el.textContent = TPL[key].replace(/\{\{(\w+)\}\}/g, function(m, k){
-        return Object.prototype.hasOwnProperty.call(VARS, k) ? VARS[k] : m;
-      });
+      el.innerHTML = promptHTML(TPL[key], changed);
     });
   }
+  var statusEl = document.getElementById('varStatus');
+  function setStatus(k, n){
+    if(!statusEl) return;
+    statusEl.textContent = VAR_LABEL[k] + ' · ✅ 적용됨 · ' + n + '개 프롬프트 반영';
+    statusEl.setAttribute('data-var', k);
+    statusEl.classList.add('show');
+  }
+  function clearStatus(){
+    if(!statusEl) return;
+    statusEl.textContent = '';
+    statusEl.removeAttribute('data-var');
+    statusEl.classList.remove('show');
+  }
+  function updateHint(){
+    var t = document.getElementById('sceneHintText');
+    var go = document.getElementById('sceneHintGo');
+    if(!t || !go) return;
+    var active = activePromptTab();
+    var counts = tabCounts('scene');
+    var total = 0, here = 0;
+    counts.forEach(function(c){ total += c.n; if(c.id === active) here = c.n; });
+    if(!total) return;
+    if(active === 'ptab-scene' || active === 'ptab-video'){
+      t.textContent = '입력하신 장면 "' + VARS.scene + '"은 이 탭(' + TAB_LABEL[active] + ')의 프롬프트 ' + here + '개에 반영됐어요.';
+      var other = active === 'ptab-scene' ? 'ptab-video' : 'ptab-scene';
+      go.setAttribute('data-goto', other);
+      go.textContent = TAB_LABEL[other] + ' 보기 →';
+    } else {
+      var parts = counts.map(function(c){ return "'" + c.label + "' " + c.n; });
+      t.textContent = '입력하신 장면 "' + VARS.scene + '"은 ' + parts.join(' · ') + ' 프롬프트에 바로 적용됐어요.';
+      go.setAttribute('data-goto', 'ptab-scene');
+      go.textContent = '장면 이미지 보기 →';
+    }
+  }
+  var hintTimer = null;
+  function pulseHint(){
+    var el = document.getElementById('sceneHint');
+    if(!el) return;
+    el.classList.remove('pulse');
+    void el.offsetWidth;
+    el.classList.add('pulse');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function(){ el.classList.remove('pulse'); }, 1500);
+  }
+  var noteTimer = null;
+  function showVarNote(k){
+    var el = document.getElementById('varNote');
+    if(!el) return;
+    var parts = tabCounts(k).map(function(c){ return "'" + c.label + "' " + c.n; });
+    el.textContent = '이 탭에는 ' + VAR_LABEL[k] + '이 들어가는 프롬프트가 없어요. ' + parts.join(' · ') + ' 탭에 반영돼 있어요.';
+    el.hidden = false;
+    el.classList.remove('pulse');
+    void el.offsetWidth;
+    el.classList.add('pulse');
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function(){ el.classList.remove('pulse'); }, 1500);
+  }
+  function hideVarNote(){
+    var el = document.getElementById('varNote');
+    if(el) el.hidden = true;
+  }
+  var hitTimer = null;
+  function flashCards(k){
+    var active = activePromptTab();
+    if(!active) return;
+    document.querySelectorAll('#' + active + ' .pcard[data-vars~="' + k + '"]').forEach(function(c){
+      c.classList.remove('hit');
+      void c.offsetWidth;
+      c.classList.add('hit');
+    });
+    clearTimeout(hitTimer);
+    hitTimer = setTimeout(function(){
+      document.querySelectorAll('.pcard.hit').forEach(function(c){ c.classList.remove('hit'); });
+    }, 1500);
+  }
+  function scrollToEl(el, extra){
+    if(!el) return;
+    var hdr = document.querySelector('.hdr');
+    var off = (hdr ? hdr.offsetHeight : 64) + (extra || 14);
+    var y = el.getBoundingClientRect().top + window.pageYOffset - off;
+    window.scrollTo({top: y, behavior: 'smooth'});
+  }
+  function applyVar(k){
+    var inp = document.querySelector('.var input[data-var="' + k + '"]');
+    if(inp){ VARS[k] = inp.value.trim() || DEFAULTS[k]; }
+    renderPrompts(k);
+    updateHint();
+    var n = countAll(k);
+    setStatus(k, n);
+    showToast(VAR_LABEL[k] + ' · ✅ 적용됨 · ' + n + '개 프롬프트 반영');
+    if(k === 'scene'){
+      var cur = activePromptTab();
+      if(cur !== 'ptab-scene' && cur !== 'ptab-video'){
+        activateTab('prompts', 'ptab-scene');
+        updateHint();
+        scrollToEl(document.querySelector('.tabs[data-group="prompts"]'), 12);
+      }
+      flashCards('scene');
+      pulseHint();
+      hideVarNote();
+    } else {
+      var cur2 = activePromptTab();
+      var has = cur2 ? document.querySelector('#' + cur2 + ' .pcard[data-vars~="' + k + '"]') : null;
+      if(has){ flashCards(k); hideVarNote(); } else { showVarNote(k); }
+    }
+  }
   document.querySelectorAll('.var input[data-var]').forEach(function(inp){
-    inp.addEventListener('input', function(){
-      VARS[inp.getAttribute('data-var')] = inp.value.trim() || DEFAULTS[inp.getAttribute('data-var')];
-      renderPrompts();
+    var k = inp.getAttribute('data-var');
+    function sync(){
+      VARS[k] = inp.value.trim() || DEFAULTS[k];
+      renderPrompts(k);
+      updateHint();
+    }
+    inp.addEventListener('input', sync);
+    inp.addEventListener('compositionend', sync);
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' && !ev.isComposing && ev.keyCode !== 229){
+        ev.preventDefault();
+        applyVar(k);
+      }
+    });
+  });
+  document.querySelectorAll('.apply[data-apply]').forEach(function(btn){
+    btn.addEventListener('click', function(){ applyVar(btn.getAttribute('data-apply')); });
+  });
+  document.querySelectorAll('.varhint-go').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = btn.getAttribute('data-goto');
+      if(!target) return;
+      activateTab('prompts', target);
+      updateHint();
+      flashCards('scene');
+      scrollToEl(document.querySelector('.tabs[data-group="prompts"]'), 12);
     });
   });
   document.querySelectorAll('.seg button[data-ratio]').forEach(function(btn){
@@ -561,7 +841,14 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
       document.querySelectorAll('.seg button[data-ratio]').forEach(function(b){
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
-      renderPrompts();
+      renderPrompts('ratio');
+      updateHint();
+      var n = countAll('ratio');
+      setStatus('ratio', n);
+      showToast('비율 · ✅ 적용됨 · ' + n + '개 프롬프트 반영');
+      var cur = activePromptTab();
+      var has = cur ? document.querySelector('#' + cur + ' .pcard[data-vars~="ratio"]') : null;
+      if(has){ flashCards('ratio'); hideVarNote(); } else { showVarNote('ratio'); }
     });
   });
   var resetBtn = document.getElementById('varReset');
@@ -576,8 +863,12 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
         b.setAttribute('aria-pressed', b.getAttribute('data-ratio') === DEFAULTS.ratio ? 'true' : 'false');
       });
       renderPrompts();
+      updateHint();
+      clearStatus();
+      hideVarNote();
+      document.querySelectorAll('.pcard.hit').forEach(function(c){ c.classList.remove('hit'); });
     });
-    }
+  }
 
   /* ---------- tabs ---------- */
   function activateTab(group, panelId){
@@ -594,6 +885,7 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
     document.querySelectorAll('.tab-panel[data-group="' + group + '"]').forEach(function(p){
       p.classList.toggle('active', p.id === panelId);
     });
+    if(group === 'prompts') updateHint();
   }
   document.querySelectorAll('.tabs').forEach(function(tabsBar){
     var group = tabsBar.getAttribute('data-group');
@@ -654,9 +946,7 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
   document.querySelectorAll('[data-copy]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var key = btn.getAttribute('data-copy');
-      var text = TPL[key] ? TPL[key].replace(/\{\{(\w+)\}\}/g, function(m, k){
-        return Object.prototype.hasOwnProperty.call(VARS, k) ? VARS[k] : m;
-      }) : '';
+      var text = plainPrompt(key);
       if(!text){ return; }
       var done = function(ok){
         if(!ok){ showToast('복사가 막혔습니다. 프롬프트를 길게 눌러 직접 복사해 주세요.'); return; }
@@ -709,6 +999,22 @@ section{scroll-margin-top:calc(var(--hdr-h) + 16px)}
   });
 
   renderPrompts();
+  updateHint();
+})();
+
+(function(){
+  var fwrap = document.getElementById('bmFilters');
+  if(!fwrap) return;
+  fwrap.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-bm-filter]');
+    if(!btn) return;
+    var g = btn.getAttribute('data-bm-filter');
+    fwrap.querySelectorAll('.bm-fbtn').forEach(function(b){ b.classList.toggle('on', b===btn); });
+    document.querySelectorAll('[data-bm-genre]').forEach(function(el){
+      var show = (g === '전체' || el.getAttribute('data-bm-genre') === g);
+      el.classList.toggle('bm-hidden', !show);
+    });
+  });
 })();
 </script></body>
 </html>
